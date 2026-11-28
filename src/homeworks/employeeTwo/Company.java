@@ -7,8 +7,8 @@ public class Company {
     private String name;
     private String industry;
     private String country;
-    public Company() {
 
+    public Company() {
     }
 
     public Company(String companyId, String name, String industry, String country) {
@@ -52,10 +52,10 @@ public class Company {
 
     @Override
     public String toString() {
-        return "Company ID: " + companyId +
-                "\nName: " + name +
-                "\nIndustry: " + industry +
-                "\nCountry: " + country;
+        return "Company ID: " + companyId
+                + "\nName: " + name
+                + "\nIndustry: " + industry
+                + "\nCountry: " + country;
     }
 
     @Override
@@ -64,7 +64,6 @@ public class Company {
         if (obj == null || getClass() != obj.getClass()) return false;
 
         Company company = (Company) obj;
-
         return Objects.equals(companyId, company.companyId);
     }
 

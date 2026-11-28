@@ -1,84 +1,122 @@
 package homeworks.employeeTwo;
-import java.util.Objects;
-public class Employee {
 
+import homeworks.employeeTwo.exception.EmployeeAlreadyFiredException;
+import homeworks.employeeTwo.exception.InvalidSalaryException;
+
+import java.util.Objects;
+
+public class Employee {
+    private static final double MAX_SALARY = 10_000_000;
     private String name;
     private String surname;
-    private String employeeId;
+    private String employeeID;
     private double salary;
-    private Company company;
+    private String company;
     private String position;
-
+    private EmployeeStatus status;
+    private Department department;
     public Employee() {
-
+        this.status = EmployeeStatus.ACTIVE;
+        this.department = Department.ENGINEERING;
     }
 
-    public Employee(String name, String surname, String employeeId, double salary, Company company, String position) {
-
+    public Employee(String name, String surname, String employeeID, double salary, String company, String position, Department department) {
         this.name = name;
         this.surname = surname;
-        this.employeeId = employeeId;
-        this.salary = salary;
+        this.employeeID = employeeID;
         this.company = company;
         this.position = position;
+        this.status = EmployeeStatus.ACTIVE;
+        this.department = department;
+        setSalary(salary);
     }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public String getSurname() {
         return surname;
     }
 
-    public void setSurname(String surname) {
-        this.surname = surname;
-    }
-
-    public String getEmployeeId() {
-        return employeeId;
-    }
-
-    public void setEmployeeId(String employeeId) {
-        this.employeeId = employeeId;
+    public String getEmployeeID() {
+        return employeeID;
     }
 
     public double getSalary() {
         return salary;
     }
 
-    public void setSalary(double salary) {
-        this.salary = salary;
-    }
-
-    public Company getCompany() {
+    public String getCompany() {
         return company;
-    }
-
-    public void setCompany(Company company) {
-        this.company = company;
     }
 
     public String getPosition() {
         return position;
     }
 
+    public EmployeeStatus getStatus() {
+        return status;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setSurname(String surname) {
+        this.surname = surname;
+    }
+
+    public void setEmployeeID(String employeeID) {
+        this.employeeID = employeeID;
+    }
+
+    public void setSalary(double salary) {
+        if (salary <= 0) {throw new InvalidSalaryException("Salary must be greater than 0.");
+        }
+
+        if (salary > MAX_SALARY) {
+            throw new InvalidSalaryException("Salary cannot exceed 10000000.");
+        }
+
+        this.salary = salary;
+    }
+
+    public void setCompany(String company) {
+        this.company = company;
+    }
+
     public void setPosition(String position) {
         this.position = position;
     }
 
+    public void setStatus(EmployeeStatus status) {
+        if (this.status == EmployeeStatus.FIRED && status == EmployeeStatus.FIRED) {
+            throw new EmployeeAlreadyFiredException("Employee " + employeeID + " is already fired.");
+        }
+        this.status = status;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
     @Override
     public String toString() {
-        return "Employee ID: " + employeeId +
-                "\nName: " + name + " " + surname +
-                "\nSalary: " + salary +
-                "\nPosition: " + position +
-                "\nCompany: " +
-                (company == null ? "Not assigned" : company.getName());
+        return "Name: " + name
+                + "\nSurname: " + surname
+                + "\nEmployee ID: " + employeeID
+                + "\nSalary: " + salary
+                + "\nCompany ID: " + company
+                + "\nPosition: " + position
+                + "\nStatus: " + status
+                + "\nDepartment: " + department
+                + (department == null ? "" :
+                " - " + department.getDescription());
     }
 
     @Override
@@ -87,12 +125,11 @@ public class Employee {
         if (obj == null || getClass() != obj.getClass()) return false;
 
         Employee employee = (Employee) obj;
-
-        return Objects.equals(employeeId, employee.employeeId);
+        return Objects.equals(employeeID, employee.employeeID);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(employeeId);
+        return Objects.hash(employeeID);
     }
 }

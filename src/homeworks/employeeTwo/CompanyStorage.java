@@ -1,20 +1,35 @@
 package homeworks.employeeTwo;
-import java.util.Arrays;
+
+import homeworks.employeeTwo.exception.CompanyNotFoundException;
+
 public class CompanyStorage {
     private Company[] companies = new Company[10];
-    private int size = 0;
-    public boolean add(Company company) {
-        if (company == null || company.getCompanyId() == null) {
-            return false;
-        }
-        if (getById(company.getCompanyId()) != null) {
-            return false;
+    private int size;
+    public void addCompany(Company company) {
+        if (company == null) {
+            return;
         }
         if (size == companies.length) {
             extend();
         }
         companies[size++] = company;
-        return true;
+    }
+
+    private void extend() {
+        Company[] temp = new Company[companies.length + 10];
+        for (int i = 0; i < size; i++) {
+            temp[i] = companies[i];
+        }
+        companies = temp;
+    }
+
+    public Company getById(String companyId) throws CompanyNotFoundException {
+        for (int i = 0; i < size; i++) {
+            if (companies[i].getCompanyId().equals(companyId)) {
+                return companies[i];
+            }
+        }
+        throw new CompanyNotFoundException("Company with ID " + companyId + " not found.");
     }
 
     public void printAll() {
@@ -22,38 +37,16 @@ public class CompanyStorage {
             System.out.println("No companies found.");
             return;
         }
+
         for (int i = 0; i < size; i++) {
-            System.out.println(companies[i]);
-            System.out.println("--------------------");
+            System.out.println("\n" + companies[i]);
+            System.out.println("-------------------------");
         }
     }
 
-    public Company getById(String id) {
-        if (id == null) {
-            return null;
-        }
-        for (int i = 0; i < size; i++) {
-            if (id.equals(companies[i].getCompanyId())) {
-                return companies[i];
-            }
-        }
-        return null;
-    }
-
-    public boolean removeById(String id) {
-        for (int i = 0; i < size; i++) {
-            if (companies[i].getCompanyId().equals(id)) {
-                for (int j = i; j < size - 1; j++) {
-                    companies[j] = companies[j + 1];
-                }
-                companies[--size] = null;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private void extend() {
-        companies = Arrays.copyOf(companies, companies.length + 10);
+    public void printCompanyEmployees(String companyId, EmployeeStorage employeeStorage) throws CompanyNotFoundException {
+        Company company = getById(companyId);
+        System.out.println("Employees of " + company.getName() + ":");
+        employeeStorage.printEmployeesByCompanyId(companyId);
     }
 }
