@@ -7,6 +7,7 @@ public class FileAnalyzerMain {
         FileAnalyzer fa = new FileAnalyzer();
         File folder = new File("C:\\Users\\Asus\\Desktop\\java_projects\\java\\src\\homeworks");
         File file = new File(folder, "sample.txt");
+        File newFileForBonusThree = new File(folder, "analysis.txt");
         try {
             if (!file.exists()) {
                 boolean newFile = file.createNewFile();
@@ -14,7 +15,12 @@ public class FileAnalyzerMain {
                     System.out.println("File created successfully");
                 }
             }
-            System.out.println("Կարդալ ֆայլը և վերադարձնել դրա ամբողջ պարունակությունը որպես String");
+            if (!newFileForBonusThree.exists()){
+                boolean newFile = newFileForBonusThree.createNewFile();
+                if (newFile) {
+                    System.out.println("File created successfully");
+                }
+            }
             System.out.println(fa.readFile(file.getPath()));
             System.out.println("Total words: " + fa.countWords(file.getPath()));
             System.out.println("Total characters: " + fa.countCharacters(file.getPath()));
@@ -23,6 +29,9 @@ public class FileAnalyzerMain {
             System.out.println("The longest word is: " + fa.findLongestWord(file.getPath()));
             System.out.println("Character count: " + fa.countCharacter(file.getPath(), ' '));
             System.out.println("The longest line is: " + fa.findLongestLine(file.getPath()));
+            System.out.println("Count sentences: " + fa.countSentences(file.getPath()));
+            System.out.println("Replace word: " + fa.replaceWord(file.getPath(), "Java", "Node.js"));
+            fa.writeAnalysisToFile(file.getPath(), newFileForBonusThree.getPath());
         } catch (IOException e) {
             System.out.println("File error: " + e.getMessage());
         }

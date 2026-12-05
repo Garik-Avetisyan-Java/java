@@ -1,6 +1,7 @@
 package homeworks;
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 public class FileAnalyzer {
     // Կարդալ ֆայլը և վերադարձնել դրա
@@ -132,6 +133,46 @@ public class FileAnalyzer {
             }
         }
         return theLongestLine;
+    }
+
+//    Bonus 1 — countSentences(String path)
+//    Հաշվել ֆայլում նախադասությունների քանակը։
+
+    public int countSentences(String path) throws IOException {
+        int sentencesQuantity = 0;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
+            int c;
+
+            while ((c = reader.read()) != -1) {
+                if (c == '.' || c == '!' || c == '?') {
+                    sentencesQuantity++;
+                }
+            }
+        }
+
+        return sentencesQuantity;
+    }
+
+//    Bonus 2 — replaceWord(String path, String oldWord, String newWord)
+//    Կարդալ ֆայլը և տրված բառի բոլոր ամբողջական հանդիպումները փոխարինել նոր բառով։
+    public String replaceWord(String path, String oldWord, String newWord) throws IOException {
+        String text = readFile(path);
+
+        return text.replace(oldWord, newWord);
+    }
+
+//    Bonus 3 — writeAnalysisToFile(String path, String outputPath)
+//    Ստեղծել նոր .txt ֆայլ, որի մեջ պետք է գրել վերլուծության արդյունքները՝
+    public void writeAnalysisToFile(String path, String outputPath) throws IOException {
+        try (FileWriter writer = new FileWriter(outputPath)) {
+            writer.write("File Analysis Report\n\n");
+            writer.write("Total words: " + countWords(path) + "\n");
+            writer.write("Total characters: " + countCharacters(path) + "\n");
+            writer.write("Total lines: " + countLines(path) + "\n");
+            writer.write("Longest word: " + findLongestWord(path) + "\n");
+            writer.write("Longest line: " + findLongestLine(path) + "\n");
+        }
     }
 }
 
