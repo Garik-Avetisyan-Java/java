@@ -158,8 +158,7 @@ public class FileAnalyzer {
 //    Կարդալ ֆայլը և տրված բառի բոլոր ամբողջական հանդիպումները փոխարինել նոր բառով։
     public String replaceWord(String path, String oldWord, String newWord) throws IOException {
         String text = readFile(path);
-
-        return text.replace(oldWord, newWord);
+        return text.replaceAll("\\b" + oldWord + "\\b", newWord);
     }
 
 //    Bonus 3 — writeAnalysisToFile(String path, String outputPath)
